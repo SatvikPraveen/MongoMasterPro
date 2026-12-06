@@ -7,8 +7,6 @@ WORKDIR /app
 
 # Install additional tools
 RUN apt-get update && apt-get install -y \
-    python3 \
-    python3-pip \
     curl \
     jq \
     vim \
@@ -33,9 +31,18 @@ RUN chmod -R +r /app/
 # Create data directories
 RUN mkdir -p /data/db /data/configdb /var/log/mongodb
 
-# Install Python dependencies for data generation
+# Install Python and the dependencies for data generation.
+# mongo:7.0 is based on Ubuntu 22.04, whose Python is 3.10, but the pinned
+# generator dependencies need Python >= 3.11 (pymongo >= 4.19). uv installs a
+# standalone Python 3.12 (the version CI tests with) into a virtual environment
+# that is first on PATH, so `python3` in the container is that interpreter.
+COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /usr/local/bin/uv
+ENV UV_PYTHON_INSTALL_DIR=/opt/python
 COPY data/generators/requirements.txt /tmp/
-RUN pip3 install -r /tmp/requirements.txt
+RUN uv venv --python 3.12 /opt/venv \
+    && uv pip install --python /opt/venv/bin/python --no-cache -r /tmp/requirements.txt
+ENV PATH="/opt/venv/bin:${PATH}"
+RUN python3 -c "import sys, faker, pymongo; print(sys.version.split()[0], faker.VERSION, pymongo.version)"
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
