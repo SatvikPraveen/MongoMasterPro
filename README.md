@@ -169,3 +169,7 @@ repository" button from it).
 MIT. Everything in the dataset is synthetic; the default credentials in the
 compose files are public and intended for local use only (see
 [SECURITY.md](SECURITY.md)).
+
+---
+
+If this was useful, a star helps others find it.
