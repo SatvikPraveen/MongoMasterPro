@@ -37,7 +37,7 @@ make run-module MODULE=01_crud
 make matrix              # verify everything
 ```
 
-Requires Docker (Compose v2), Python 3.10+ and Node 18+. The
+Requires Docker (Compose v2), Python 3.10+ and Node 20.19+. The
 [quick start](QUICK_START.md) has the details; `make help` lists every target.
 
 ## What is inside

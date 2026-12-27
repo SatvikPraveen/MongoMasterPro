@@ -9,8 +9,8 @@ below is also what CI runs, so if it works here it is representative.
 |------|---------|----------|
 | Docker with Compose v2 | 24+ | MongoDB containers |
 | Python | 3.10+ | dataset generator, analysis |
-| Node.js | 18+ | driver-based tests, lint |
-| `mongosh` (optional) | 2.x | running experiments from the host (`npm i -g mongosh`) |
+| Node.js | 20.19+ | driver-based tests, lint |
+| `mongosh` (optional) | 2.x | running experiments from the host (`npm i -g mongosh@2.14.3`) |
 | Memory | 4 GB free | single node; 8 GB for the sharded cluster |
 
 ```bash
