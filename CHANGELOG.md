@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- MongoDB Node.js driver upgraded from 6.x to 7.x (`mongodb` ^7.9.0), which
+  fixes GHSA-c5cf-gf4q-92vj and GHSA-qmhq-mh7j-xr7c. The driver now needs
+  Node.js 20.19 or newer; `engines` and the documentation say so.
+- CI installs mongosh 2.14.3 for the experiment smoke run, because the 2.14.4
+  npm package does not start.
+
 ## [2.0.0] — 2026-10-03
 
 A ground-up rework toward a reproducible, verifiable platform. The 1.x line
