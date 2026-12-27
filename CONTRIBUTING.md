@@ -109,7 +109,7 @@ Look for issues tagged with:
 
 - Docker & Docker Compose
 - Python 3.8+
-- Node.js 14+ (for mongosh)
+- Node.js 20.19+ (driver test suites, lint, mongosh)
 - Git
 - 8GB+ RAM
 - MongoDB shell (mongosh) locally
