@@ -122,7 +122,9 @@ jobs:
 
       - name: Experiment harness smoke run (3 trials per level)
         run: |
-          npm install -g mongosh@2
+          # mongosh 2.14.4 from npm fails at start-up ("Cannot find module 'tar'");
+          # 2.14.3 is the last release that runs.
+          npm install -g mongosh@2.14.3
           experiments/run.sh -u "$MONGO_URI" -t 3 -w 1 -o results/experiments-smoke all
           python experiments/analysis/analyze.py --no-figures >/dev/null || true
 
